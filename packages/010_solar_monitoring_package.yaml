@@ -242,9 +242,9 @@ template:
         state_class: "measurement"
         unit_of_measurement: "%"
         icon: >-
-          {%- if states("sensor.pv_zielerreichung_tagesertrag") >= 95 %}
+          {%- if states("sensor.pv_zielerreichung_tagesertrag") | float(0) >= 95 %}
             mdi:check
-          {%- elif states("sensor.pv_zielerreichung_tagesertrag") >= 80 %}
+          {%- elif states("sensor.pv_zielerreichung_tagesertrag") | float(0) >= 80 %}
             mdi:alert-circle
           {%- else %}
             mdi:alpha-x-circle
