@@ -122,7 +122,8 @@ template:
             {% set ips = states("sensor.installed_pv_size") | float(0) %}
             {{ (fpd / ips) | round(2) }}
         availability: >-
-          {{ states("sensor.forecasted_pv_production_pvsol") | is_number }}
+          {{ (states("sensor.forecasted_pv_production_pvsol") | is_number)
+          and has_value("sensor.installed_pv_size")  }}
 
 
       # also here the calculation for the MTD module, it tells the amount per current day
@@ -142,7 +143,8 @@ template:
             {% set ips = states("sensor.installed_pv_size") | float(0) %}
             {{ (fpm / ips) | round(2) }}
         availability: >-
-          {{ states("sensor.forecasted_pv_production_daily") | is_number }}
+          {{ (states("sensor.forecasted_pv_production_daily") | is_number)
+          and has_value("sensor.installed_pv_size")  }}
 
       - unique_id: "forecasted_pv_production_ytd"
         name: "Forecasted PV Production YTD"
@@ -158,7 +160,8 @@ template:
             {% set ips = states("sensor.installed_pv_size") | float(0) %}
             {{ (fpm / ips) | round(2) }}
         availability: >-
-          {{ states("sensor.forecasted_pv_production_mtd") | is_number }}
+          {{ (states("sensor.forecasted_pv_production_mtd") | is_number)
+          and has_value("sensor.installed_pv_size")  }}
 
       # as it is not possible to directly add the sensor in rest, we need to stick to this here
       - unique_id: "forecasted_pv_production_monthly_per_kwp"
@@ -170,8 +173,8 @@ template:
           {% set ips = states("sensor.installed_pv_size") | float(0) %}
           {{ (fpd / ips) | round(2) }}
         availability: >-
-          {{ (states("sensor.forecasted_pv_production_pvsol") | is_number) 
-          and (states("sensor.installed_pv_size") | is_number)  }}
+          {{ (states("sensor.forecasted_pv_production_pvsol") | is_number)
+          and has_value("sensor.installed_pv_size")  }}
 
       # as it is not possible to directly add the sensor in rest, we need to stick to this here
       - unique_id: "forecasted_pv_production_yearly_per_kwp"
@@ -184,7 +187,7 @@ template:
           {{ (fpd / ips) | round(2) }}
         availability: >-
           {{ (states("sensor.forecasted_pv_production_pvsol_year") | is_number) 
-          and (states("sensor.installed_pv_size") | is_number)  }}
+          and has_value("sensor.installed_pv_size")  }}
 
       - unique_id: "wechselrichter_yield_monthly_per_kwp"
         name: "Wechselrichter Yield Monthly per kWp"
@@ -196,7 +199,7 @@ template:
           {{ (inv/ips) | round(2) }}
         availability: >-
           {{ (states("sensor.solar_yield_monthly") | is_number) 
-          and (states("sensor.installed_pv_size") | is_number)  }}
+          and has_value("sensor.installed_pv_size")  }}
 
       - unique_id: "wechselrichter_yield_daily_per_kwp"
         name: "Wechselrichter Yield daily per kWp"
@@ -209,7 +212,7 @@ template:
           {{ (inv/ips) | round(2) }}
         availability: >-
           {{ (states("sensor.solar_yield_daily") | is_number) 
-          and (states("sensor.installed_pv_size") | is_number)  }}
+          and has_value("sensor.installed_pv_size")  }}
 
       - unique_id: "wechselrichter_yield_yearly_per_kwp"
         name: "Wechselrichter Yield yearly per kWp"
@@ -222,7 +225,7 @@ template:
           {{ (inv/ips) | round(2) }}
         availability: >-
           {{ (states("sensor.solar_yield_yearly") | is_number) 
-          and (states("sensor.installed_pv_size") | is_number)  }}
+          and has_value("sensor.installed_pv_size")  }}
 
       # To show the progress of the current month so far:
       - unique_id: "pv_abgelaufener_monat_prozent"
@@ -365,7 +368,8 @@ template:
             {{ ((inv)/ips) | round(2) }}
         availability: >-
           {{ has_value("sensor.solar_yield_monthly") 
-          and has_value("sensor.pv_abgelaufener_monat_prozent") }}
+          and has_value("sensor.pv_abgelaufener_monat_prozent")
+          and has_value("sensor.installed_pv_size")  }}
 
       # Zielerreichung des extrapolierten Ertrages im Vergleich zum Planwert
       - unique_id: "pv_extrapolierte_zielerreichung"
@@ -407,7 +411,8 @@ template:
             {{ (inv/ips) | round(2) }}
         availability: >-
           {{ has_value("sensor.solar_yield_monthly")
-          and has_value("sensor.forecasted_pv_production_pvsol") }}
+          and has_value("sensor.forecasted_pv_production_pvsol")
+          and has_value("sensor.installed_pv_size")  }}
 
 
       - unique_id: "solcast_pv_forecast_heute_pro_kwp"
