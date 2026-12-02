@@ -108,7 +108,7 @@ views:
             heaterRodHP: switch.mosquitto_broker_freigabe_heizen_mit_elektro
             heaterRodLevel1: binary_sensor.mosquitto_broker_status_heizstab_stufe_1
             heaterRodLevel2: binary_sensor.mosquitto_broker_status_heizstab_stufe_2
-            thermalSolarAvailable: false
+            thermalSolarAvailable: 'off'
             additionalLabel000: JAZ
             additionalValue000: sensor.heating_pump_jaz
             linkDetails: /lovelace/hp-details
@@ -336,8 +336,7 @@ views:
             dwd_device: 22cb05c6950351914ee9ed4442bd871a
             hide_expired: true
             dwd_map_position: inside
-            max_warnings: 1
-            hide_on_level_below: '2'
+            max_warnings: 2
             show_nina_area: false
             hide_footer: false
             hide_instructions: false
@@ -1681,9 +1680,11 @@ views:
             color: red
             name: Kühlkörpertemperatur
           - type: tile
-            entity: sensor.rct_power_storage_grid_maximum_feed_power
+            entity: sensor.installed_pv_size
             name: Maximale Netzeinspeisung
             icon: mdi:transmission-tower-import
+            vertical: false
+            features_position: bottom
           - type: tile
             entity: sensor.rct_power_storage_inverter_ac_power
             icon: mdi:transmission-tower-import
@@ -2125,6 +2126,54 @@ views:
         cards:
           - type: custom:clock-weather-card
             entity: weather.forecast_home
+          - type: entities
+            entities:
+              - entity: sensor.openweathermap_wetter
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_wetter_code
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_bedingung
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_bewolkung
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_druck
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_luftfeuchtigkeit
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_niederschlagsart
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_regenintensitat
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_schneeintensitat
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_sichtweite
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_temperatur
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_gefuhlte_temperatur
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_windboengeschwindigkeit
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_windgeschwindigkeit
+                name:
+                  type: entity
+              - entity: sensor.openweathermap_windrichtung
+                name:
+                  type: entity
+            title: Wetterstation
       - type: grid
         cards:
           - type: custom:windrose-card
@@ -2190,49 +2239,42 @@ views:
         cards:
           - type: entities
             entities:
-              - entity: sensor.openweathermap_wetter
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_wetter_code
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_bedingung
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_bewolkung
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_druck
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_luftfeuchtigkeit
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_niederschlagsart
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_regenintensitat
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_schneeintensitat
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_sichtweite
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_temperatur
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_gefuhlte_temperatur
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_windboengeschwindigkeit
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_windgeschwindigkeit
-                name:
-                  type: entity
-              - entity: sensor.openweathermap_windrichtung
-                name:
-                  type: entity
-            title: Wetterstation
+              - entity: sensor.ug_fittneszimmer_helios_forecast_cloud_cover
+                name: Wolkendichte
+              - entity: sensor.ug_fittneszimmer_helios_forecast_diffuse_irradiance
+                name: Diffuse Sonneneinstrahlung
+              - entity: sensor.ug_fittneszimmer_helios_forecast_direct_irradiance
+                name: Direkte Sonneneinstrahlung
+              - entity: sensor.ug_fittneszimmer_helios_forecast_global_irradiance
+                name: Gesamte Sonneneinstrahlung
+              - entity: sensor.ug_fittneszimmer_helios_forecast_energy_day_1
+                name: Produktion heute
+              - entity: sensor.ug_fittneszimmer_helios_forecast_energy_day_2
+                name: Produktion morgen
+              - entity: sensor.ug_fittneszimmer_helios_forecast_energy_day_3
+                name: Produktion übermorgen
+              - entity: sensor.ug_fittneszimmer_helios_forecast_energy_day_4
+                name: Produktion Tag 4
+              - entity: sensor.ug_fittneszimmer_helios_forecast_energy_day_5
+                name: Produktion Tag 5
+              - entity: sensor.ug_fittneszimmer_helios_forecast_energy_day_6
+                name: Produktion Tag 6
+              - entity: sensor.ug_fittneszimmer_helios_forecast_energy_day_7
+                name: Produktion Tag 7
+              - entity: sensor.ug_fittneszimmer_helios_forecast_energy_next_hour
+                name: Produktion nächste Stunde
+              - entity: sensor.ug_fittneszimmer_helios_forecast_energy_today_remaining
+                name: Produktion restlicher Tag
+              - entity: sensor.ug_fittneszimmer_helios_forecast_forecast_reliability
+                name: Prognosegüte
+              - entity: sensor.ug_fittneszimmer_helios_forecast_power_now
+                name: Prognose aktuelle PV-Produktion
+              - entity: sensor.ug_fittneszimmer_helios_forecast_predicted_battery_state_of_charge
+                name: Prognostizierter Ladestand
+              - entity: sensor.ug_fittneszimmer_helios_forecast_snow_depth
+                name: Schneedicke
+              - entity: sensor.ug_fittneszimmer_helios_forecast_temperature
+                name: Temperatur
+              - entity: sensor.ug_fittneszimmer_helios_forecast_wind_speed
+                name: Windgeschwindigkeit
+            title: Helios Forecast
