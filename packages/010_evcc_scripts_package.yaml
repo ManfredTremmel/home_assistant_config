@@ -59,6 +59,9 @@ script:
           value: '{{ states(''sensor.calculated_maximum_battery_soc'')|float(97.0) }}'
         target:
           entity_id: number.number_rct_power_storage_battery_force_soc_target
+      - action: switch.turn_{{ 'on' if (states('sensor.ug_fittneszimmer_helios_forecast_energy_day_1')|float(0.0)) < 50 else 'off' }}
+        target:
+          entity_id: switch.switch_rct_power_storage_use_grid_power
 
   # Halten Skript, Optionales Skript um Entladen der Heimbatterie zu verhindern.
   battery_hold:
@@ -87,6 +90,9 @@ script:
           value: '{{ states(''sensor.calculated_maximum_battery_soc'')|float(97.0) }}'
         target:
           entity_id: number.number_rct_power_storage_battery_maximum_soc
+      - action: switch.turn_on
+        target:
+          entity_id: switch.switch_rct_power_storage_use_grid_power
       - action: number.set_value
         data:
           value: '4200'
