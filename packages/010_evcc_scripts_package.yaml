@@ -36,9 +36,19 @@ script:
           entity_id: number.number_rct_power_storage_battery_to_grid_power
       - action: number.set_value
         data:
-          value: '7'
+          value: '5'
+        target:
+          entity_id: number.number_rct_power_storage_battery_trigger_for_charging_to_soc_min
+      - action: number.set_value
+        data:
+          value: '17'
         target:
           entity_id: number.number_rct_power_storage_battery_minimum_soc
+      - action: number.set_value
+        data:
+          value: '100'
+        target:
+          entity_id: number.number_rct_power_storage_battery_charging_power_to_reach_soc_target
       - action: number.set_value
         data:
           value: '{{ states(''sensor.calculated_maximum_battery_soc'')|float(97.0) }}'
@@ -64,19 +74,24 @@ script:
     sequence:
       - action: number.set_value
         data:
-          value: '97'
+          value: '{{ states(''sensor.calculated_maximum_battery_soc'')|float(97.0) }}'
         target:
-          entity_id: number.number_rct_power_storage_battery_force_soc_target
+          entity_id: number.number_rct_power_storage_battery_minimum_soc
       - action: number.set_value
         data:
-          value: '-4200'
+          value: '{{ states(''sensor.calculated_maximum_battery_soc'')|float(97.0) }}'
         target:
-          entity_id: number.number_rct_power_storage_battery_target_power
-      - action: select.select_option
+          entity_id: number.number_rct_power_storage_battery_trigger_for_charging_to_soc_min
+      - action: number.set_value
         data:
-          option: 'External'
+          value: '{{ states(''sensor.calculated_maximum_battery_soc'')|float(97.0) }}'
         target:
-          entity_id: select.select_rct_power_storage_load_strategy
+          entity_id: number.number_rct_power_storage_battery_maximum_soc
+      - action: number.set_value
+        data:
+          value: '4200'
+        target:
+          entity_id: number.number_rct_power_storage_battery_charging_power_to_reach_soc_target
 
   # Halten Skript Laden, Optionales Skript um Laden der Heimbatterie zu verhindern, während Entladen zur Deckung des Hausverbrauchs erlaubt bleibt.
   battery_hold_charge:
