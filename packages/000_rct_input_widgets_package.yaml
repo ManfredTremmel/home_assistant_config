@@ -119,6 +119,24 @@ template:
         icon: "mdi:battery-arrow-down-outline"
 
       #
+      # number field for minimum soc island mode
+      #
+      - unique_id: number_rct_power_storage_battery_minimum_soc_island
+        name: "Number RCT Power Storage Battery Minimum SOC Island"
+        unit_of_measurement: "%"
+        state: "{{ states('sensor.rct_power_storage_battery_minimum_state_of_charge_island')|float(7.0) }}"
+        set_value:
+          - action: pyscript.rct_ha_call
+            data:
+              action: set
+              parameter: power_mng.soc_min_island
+              value: "{{ (value * 0.01)|round(2) }}"
+        step: 1
+        min: 7
+        max: 97
+        icon: "mdi:battery-charging-wireless-10"
+
+      #
       # number field for minimum soc
       #
       - unique_id: number_rct_power_storage_battery_minimum_soc

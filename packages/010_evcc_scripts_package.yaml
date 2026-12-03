@@ -41,6 +41,11 @@ script:
           entity_id: number.number_rct_power_storage_battery_trigger_for_charging_to_soc_min
       - action: number.set_value
         data:
+          value: '7'
+        target:
+          entity_id: number.number_rct_power_storage_battery_minimum_soc_island
+      - action: number.set_value
+        data:
           value: '17'
         target:
           entity_id: number.number_rct_power_storage_battery_minimum_soc
