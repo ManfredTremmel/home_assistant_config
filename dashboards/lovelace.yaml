@@ -1508,7 +1508,7 @@ views:
             state_content: state
             show_entity_picture: false
           - type: tile
-            entity: sensor.rct_power_storage_battery_minimum_state_of_charge_island
+            entity: number.number_rct_power_storage_battery_minimum_soc_island
             name: Min. SOC Zielwert Insel
             icon: mdi:battery-10
             color: yellow
@@ -1557,6 +1557,38 @@ views:
             name: Entladen ins Netz (max.)
             show_entity_picture: false
             hide_state: false
+            vertical: false
+            features_position: bottom
+          - type: tile
+            entity: script.battery_normal
+            name: Skript Normalmodus
+            hide_state: true
+            vertical: false
+            features_position: bottom
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: script.battery_grid_charge
+            name: Skript Laden aus d. Netz
+            hide_state: true
+            vertical: false
+            features_position: bottom
+          - type: tile
+            entity: script.battery_grid_discharge
+            name: Skript Entladen ins Netz
+            hide_state: true
+            vertical: false
+            features_position: bottom
+          - type: tile
+            entity: script.battery_hold
+            name: Skript nicht entladen
+            hide_state: true
+            vertical: false
+            features_position: bottom
+          - type: tile
+            entity: script.battery_hold_charge
+            name: Skript nicht laden
+            hide_state: true
             vertical: false
             features_position: bottom
       - type: grid
